@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONEEARTH | One app. Seventeen goals. One better world.</title>
+<style>
+:root{
+  --green:#176b4d;--green2:#23845e;--mint:#e9f6ef;--blue:#eaf3fb;
+  --ink:#20342b;--muted:#66776e;--paper:#f7faf7;--white:#fff;--line:#dce8df;
+  --gold:#f2c94c;--shadow:0 10px 30px rgba(25,75,52,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#12573e,#25855d);color:white;padding:22px max(20px,calc((100% - 1150px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-size:1.65rem;font-weight:800;letter-spacing:1px}
+.brand span{color:#b9f0ce}
+.tag{font-size:.9rem;opacity:.95}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav button{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:white;padding:9px 13px;border-radius:22px;cursor:pointer}
+nav button.active,nav button:hover{background:white;color:var(--green)}
+main{max-width:1150px;margin:0 auto;padding:24px 18px 60px}
+.hero{background:linear-gradient(135deg,#e8f6ed,#e9f3fb);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:8px 0 12px;color:#174f39}
+.hero p{max-width:650px;color:#52675c}
+.earth{font-size:7rem;text-align:center;filter:drop-shadow(0 8px 8px #9ab9a6)}
+.eyebrow{font-weight:700;color:var(--green2);text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem}
+.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 16px;font-weight:700;cursor:pointer}
+.btn.secondary{background:white;color:var(--green);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.06)}
+.section{margin-top:30px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{margin:0 0 6px;font-size:1.55rem}
+.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
+.card h3{margin:7px 0;font-size:1.02rem}
+.card p{margin:6px 0;color:var(--muted);font-size:.91rem}
+.sdg{border-top:5px solid var(--sdg,#23845e)}
+.sdg .number{font-weight:800;font-size:.78rem;color:var(--sdg)}
+.icon{font-size:1.8rem}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+input,select,textarea{font:inherit;border:1px solid #cbd9cf;border-radius:10px;padding:11px;background:white;color:var(--ink);width:100%}
+.searchrow input{flex:1;min-width:220px}
+textarea{min-height:105px;resize:vertical}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+.page{display:none}
+.page.active{display:block}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
+.feature-icon{font-size:2.2rem}
+form{max-width:720px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.result{background:var(--mint);border:1px solid #c9e6d3;padding:15px;border-radius:12px;margin-top:14px;display:none}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+.stat strong{display:block;font-size:1.7rem;color:var(--green)}
+.progress{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--green2);width:var(--w)}
+.badge{display:inline-block;background:#edf7ef;color:#226144;border-radius:20px;padding:4px 9px;font-size:.75rem;font-weight:700}
+.notice{background:#fff8df;border:1px solid #f1df9c;padding:13px 15px;border-radius:12px;color:#6d5812;margin-top:14px}
+.list{padding-left:20px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line)}
+.small{font-size:.8rem;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:1fr 1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.earth{font-size:4.5rem}}
+@media(max-width:520px){.grid,.feature-grid,.form-grid{grid-template-columns:1fr}.hero{padding:20px}.earth{display:none}nav button{font-size:.8rem;padding:8px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><div class="brand">🌍 ONE<span>EARTH</span></div><div class="tag">One app. Seventeen goals. One better world.</div></div>
+    <span class="badge">Student sustainability prototype</span>
+  </div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="sdgs">Explore SDGs</button>
+    <button data-page="finder">Find Solutions</button>
+    <button data-page="skills">Skill Learning</button>
+    <button data-page="food">Food Loop</button>
+    <button data-page="projects">Projects</button>
+    <button data-page="report">Report a Problem</button>
+    <button data-page="impact">Impact</button>
+    <button data-page="challenge">Green Challenge</button>
+    <button data-page="actionpath">Action Path</button>
+    <button data-page="matcher">Skill Matcher</button>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Small actions • Shared impact</div>
+      <h1>Make a better world,<br>one action at a time.</h1>
+      <p>ONEEARTH brings the 17 Sustainable Development Goals together to help people learn, find solutions, and work as a community.</p>
+      <div class="actions"><button class="btn" onclick="showPage('sdgs')">Explore the 17 SDGs</button><button class="btn secondary" onclick="showPage('finder')">Find a solution</button></div>
+    </div>
+    <div class="earth" aria-hidden="true">🌎</div>
+  </div>
+  <div class="section">
+    <div class="section-head"><div><h2>Explore the 17 goals</h2><p class="sub">Every goal matters. Each one connects to a better future.</p></div><button class="btn secondary" onclick="showPage('sdgs')">View all</button></div>
+    <div class="grid" id="homeSdgs"></div>
+  </div>
+  <div class="section">
+    <h2>Take action with ONEEARTH</h2><p class="sub">Learn a skill, reduce food waste, join a project, or report a local issue.</p>
+    <div class="feature-grid">
+      <div class="card"><div class="feature-icon">📚</div><h3>Skill Learning</h3><p>Discover useful skills and learning opportunities.</p><button class="btn secondary" onclick="showPage('skills')">Explore skills</button></div>
+      <div class="card"><div class="feature-icon">🥕</div><h3>Food Loop</h3><p>Help connect safe surplus food with approved food-relief partners.</p><button class="btn secondary" onclick="showPage('food')">Explore Food Loop</button></div>
+      <div class="card"><div class="feature-icon">🤝</div><h3>Community Projects</h3><p>Find ideas for making your school or community greener.</p><button class="btn secondary" onclick="showPage('projects')">View projects</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="sdgs" class="page">
+  <div class="section-head"><div><h2>Explore all 17 SDGs</h2><p class="sub">Search for a goal or browse the complete list.</p></div></div>
+  <div class="searchrow"><input id="sdgSearch" placeholder="Search goals, e.g. water, education, climate..." oninput="renderSdgs()"></div>
+  <div class="grid" id="allSdgs"></div>
+</section>
+
+<section id="finder" class="page">
+  <div class="section-head"><div><h2>Problem-to-Solution Finder</h2><p class="sub">Describe a sustainability problem to find related goals and simple actions.</p></div></div>
+  <div class="card" style="margin-top:16px">
+    <label for="problem">What problem have you noticed?</label>
+    <textarea id="problem" placeholder="Example: Water is leaking from a tap at school."></textarea>
+    <div class="actions"><button class="btn" onclick="findSolution()">Find suggested SDGs</button><button class="btn secondary" onclick="document.getElementById('problem').value='';document.getElementById('finderResult').style.display='none'">Clear</button></div>
+    <div id="finderResult" class="result"></div>
+    <p class="small">Demo note: this version uses keyword matching, not a live AI service. Suggestions should be checked by a teacher or responsible adult.</p>
+  </div>
+</section>
+
+<section id="skills" class="page">
+  <div class="section-head"><div><h2>Skill Learning</h2><p class="sub">Build knowledge and practical skills for a brighter future.</p></div></div>
+  <div class="feature-grid">
+    <div class="card"><div class="feature-icon">💻</div><span class="badge">SDG 4 • SDG 8</span><h3>Digital Basics</h3><p>Learn computer basics, safe internet use, and simple digital tools.</p><button class="btn secondary" onclick="skillMessage('Digital Basics')">Save learning idea</button></div>
+    <div class="card"><div class="feature-icon">🧵</div><span class="badge">SDG 4 • SDG 8</span><h3>Creative & Vocational Skills</h3><p>Explore sewing, design, craft, repair, and making useful products.</p><button class="btn secondary" onclick="skillMessage('Creative & Vocational Skills')">Save learning idea</button></div>
+    <div class="card"><div class="feature-icon">🌱</div><span class="badge">SDG 4 • SDG 12</span><h3>Green Skills</h3><p>Learn gardening, composting, waste sorting, and resource conservation.</p><button class="btn secondary" onclick="skillMessage('Green Skills')">Save learning idea</button></div>
+  </div>
+  <div class="result" id="skillResult" style="display:block">Choose a skill to save it to this demo page. Course enrolment is not connected yet.</div>
+</section>
+
+<section id="food" class="page">
+  <div class="section-head"><div><h2>Food Loop</h2><p class="sub">Reduce food waste and support food security responsibly.</p></div></div>
+  <div class="card" style="margin-top:16px">
+    <div class="feature-icon">🥗</div><span class="badge">SDG 2 • SDG 12</span>
+    <p>Food Loop is designed to connect safe surplus food from participating sources with approved food-relief organizations.</p>
+    <label for="foodType">Food type</label><input id="foodType" placeholder="Example: packed meals, fruits, vegetables">
+    <div class="form-grid"><div><label for="foodQty">Approximate quantity</label><input id="foodQty" placeholder="Example: 10 meal packs"></div><div><label for="foodTime">Available until</label><input id="foodTime" type="time"></div></div>
+    <label for="foodArea">General area (do not enter a private home address)</label><input id="foodArea" placeholder="Example: school/community area">
+    <div class="actions"><button class="btn" onclick="foodDemo()">Create demo listing</button></div>
+    <div id="foodResult" class="result"></div>
+    <div class="notice">Food safety first: only suitable, safely handled food should be offered. Real food collection must be coordinated by approved partners and responsible adults. This demo does not contact any organization.</div>
+  </div>
+</section>
+
+<section id="projects" class="page">
+  <div class="section-head"><div><h2>Community Projects</h2><p class="sub">Ideas that can be adapted for schools and neighbourhoods.</p></div></div>
+  <div class="feature-grid">
+    <div class="card"><div class="feature-icon">🌳</div><span class="badge">SDG 13 • SDG 15</span><h3>Shade & Tree Care</h3><p>Identify hot, sunny areas and plan responsible planting or shade improvements.</p><button class="btn secondary" onclick="joinDemo('Shade & Tree Care')">Join demo project</button></div>
+    <div class="card"><div class="feature-icon">🚰</div><span class="badge">SDG 6</span><h3>Water Watch</h3><p>Notice and report leaking taps or water wastage to the school or responsible authority.</p><button class="btn secondary" onclick="joinDemo('Water Watch')">Join demo project</button></div>
+    <div class="card"><div class="feature-icon">♻️</div><span class="badge">SDG 12</span><h3>Reuse & Repair</h3><p>Promote repairing, reusing, and sorting materials instead of throwing them away.</p><button class="btn secondary" onclick="joinDemo('Reuse & Repair')">Join demo project</button></div>
+  </div>
+  <div class="result" id="projectResult" style="display:block">Project buttons record a local demo action only. No real group or organization is contacted.</div>
+</section>
+
+<section id="report" class="page">
+  <div class="section-head"><div><h2>Report a Problem</h2><p class="sub">Share a sustainability issue for review by a responsible person.</p></div></div>
+  <div class="card" style="margin-top:16px">
+    <form id="reportForm">
+      <label for="reportTitle">Problem title</label><input id="reportTitle" required placeholder="Example: Leaking tap near classroom">
+      <label for="reportDesc">Description</label><textarea id="reportDesc" required placeholder="Explain what you noticed..."></textarea>
+      <div class="form-grid"><div><label for="reportSdg">Related SDG</label><select id="reportSdg"><option>SDG 6 - Clean Water and Sanitation</option><option>SDG 12 - Responsible Consumption and Production</option><option>SDG 13 - Climate Action</option><option>SDG 15 - Life on Land</option><option>Other / Not sure</option></select></div><div><label for="reportArea">General area</label><input id="reportArea" placeholder="School campus / public area"></div></div>
+      <div class="actions"><button class="btn" type="submit">Submit demo report</button></div>
+    </form>
+    <div class="notice">Demo privacy: do not include phone numbers, private addresses, or personal information. This report is saved only in this browser on this device.</div>
+    <div id="reportResult" class="result"></div>
+  </div>
+  <div class="section"><h2>Reports on this device</h2><div id="reportsList" class="card" style="margin-top:12px">No demo reports yet.</div><button class="btn secondary" onclick="clearReports()" style="margin-top:10px">Clear demo reports</button></div>
+</section>
+
+<section id="impact" class="page">
+  <div class="section-head"><div><h2>Impact Dashboard</h2><p class="sub">A sample view of how contributions could be tracked.</p></div><span class="badge">Sample data</span></div>
+  <div class="stat-grid">
+    <div class="card stat"><strong>120</strong><span class="small">Learning sessions (sample)</span></div>
+    <div class="card stat"><strong>85 kg</strong><span class="small">Food rescued (sample)</span></div>
+    <div class="card stat"><strong>240</strong><span class="small">Reusable items (sample)</span></div>
+    <div class="card stat"><strong>12</strong><span class="small">Projects (sample)</span></div>
+  </div>
+  <div class="section card"><h3>Example progress toward community actions</h3><p class="sub">Illustrative targets only — not verified results.</p>
+  <p>Learning opportunities shared <span class="small">60%</span></p><div class="progress"><span style="--w:60%"></span></div>
+  <p>Waste reduction activities <span class="small">45%</span></p><div class="progress"><span style="--w:45%"></span></div>
+  <p>Water-saving actions <span class="small">70%</span></p><div class="progress"><span style="--w:70%"></span></div>
+  </div>
+  <div class="notice">Real impact should be calculated from reliable records and verified by suitable project partners. These numbers are placeholders for demonstration.</div>
+</section>
+
+<section id="challenge" class="page">
+  <div class="section-head"><div><h2>Daily Green Challenge</h2><p class="sub">Choose small actions that help protect our shared planet.</p></div><span class="badge">Demo tracker</span></div>
+  <div class="card section">
+    <div class="stat-grid"><div class="stat"><strong id="greenPoints">0</strong><span class="small">Green points</span></div><div class="stat"><strong id="challengeCount">0 / 7</strong><span class="small">Weekly actions</span></div><div class="stat"><strong id="badgeCount">0</strong><span class="small">Badges earned</span></div><div class="stat"><strong id="challengeStreak">0</strong><span class="small">Actions logged</span></div></div>
+    <h3 style="margin-top:20px">Your action checklist</h3><p class="small">Tick an action after you complete it. One action earns 10 demo points. You can untick it to undo.</p>
+    <div id="challengeList" class="list"></div>
+    <div id="challengeBadgeBox" class="result" style="display:block"></div>
+    <button class="btn secondary" onclick="resetGreenChallenge()" style="margin-top:12px">Reset demo challenge</button>
+  </div>
+  <div class="notice">Points and badges are for this prototype only. They do not represent verified environmental impact.</div>
+</section>
+
+<section id="actionpath" class="page">
+  <div class="section-head"><div><h2>ONEEARTH Action Path</h2><p class="sub">Turn a problem into a learning step and a community action.</p></div></div>
+  <div class="card section">
+    <label for="pathProblem">Choose a problem you want to work on</label>
+    <select id="pathProblem" onchange="buildActionPath()"><option value="food">Food waste in my school or community</option><option value="water">Water wastage or leaking taps</option><option value="heat">Too much heat or lack of shade</option><option value="waste">Plastic and waste management</option><option value="learning">Limited access to learning or skills</option><option value="energy">Wasting electricity</option></select>
+    <div id="actionPathResult" class="result" style="display:block"></div>
+    <button class="btn" onclick="saveActionPath()" style="margin-top:12px">Save this demo action path</button>
+    <div id="pathSaveResult" class="result"></div>
+  </div>
+  <div class="notice">For real projects, ask a teacher or responsible adult to check the plan and help you get permission before taking action.</div>
+</section>
+
+<section id="matcher" class="page">
+  <div class="section-head"><div><h2>Skill-to-Solution Matcher</h2><p class="sub">Choose a skill and discover a sustainability project where it can help.</p></div></div>
+  <div class="card section">
+    <label for="skillChoice">What would you like to learn?</label>
+    <select id="skillChoice" onchange="matchSkill()"><option value="gardening">Gardening and plant care</option><option value="digital">Digital design and data</option><option value="repair">Repair and reuse</option><option value="communication">Communication and teamwork</option><option value="sewing">Sewing and creative making</option><option value="water">Water conservation basics</option></select>
+    <div id="skillMatchResult" class="result" style="display:block"></div>
+    <button class="btn secondary" onclick="saveSkillMatch()" style="margin-top:12px">Save learning idea</button>
+    <div id="skillMatchSaved" class="result"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>ONEEARTH</strong> · One app. Seventeen goals. One better world.<br>
+  <span class="small">Student-designed sustainability concept • Prototype for teacher review • Demo data only</span>
+</footer>
+
+<script>
+const goals = [
+[1,"No Poverty","End poverty in all its forms everywhere.","💛","#e5243b","Support access to services and opportunities."],
+[2,"Zero Hunger","End hunger and improve food security.","🥗","#dda63a","Reduce food waste and support safe food access."],
+[3,"Good Health and Well-being","Support healthy lives and well-being.","❤️","#4c9f38","Promote healthy, safe communities."],
+[4,"Quality Education","Ensure inclusive and equitable quality education.","📚","#c5192d","Share learning resources and skill opportunities."],
+[5,"Gender Equality","Achieve gender equality and empower all women and girls.","⚖️","#ff3a21","Encourage equal access and respect."],
+[6,"Clean Water and Sanitation","Ensure water and sanitation for all.","🚰","#26bde2","Conserve water and report leaks responsibly."],
+[7,"Affordable and Clean Energy","Support access to clean, reliable energy.","☀️","#fcc30b","Save electricity and learn about renewable energy."],
+[8,"Decent Work and Economic Growth","Promote productive work and sustainable growth.","🛠️","#a21942","Build useful skills and fair opportunities."],
+[9,"Industry, Innovation and Infrastructure","Build resilient infrastructure and encourage innovation.","🏗️","#fd6925","Develop practical, sustainable solutions."],
+[10,"Reduced Inequalities","Reduce inequality within and among countries.","🫶","#dd1367","Make opportunities more inclusive."],
+[11,"Sustainable Cities and Communities","Make communities inclusive, safe, resilient and sustainable.","🏙️","#fd9d24","Improve public spaces and community resilience."],
+[12,"Responsible Consumption and Production","Use resources responsibly and reduce waste.","♻️","#bf8b2e","Reuse, repair, recycle, and reduce food waste."],
+[13,"Climate Action","Take urgent action to address climate change.","🌦️","#3f7e44","Save energy and prepare for climate impacts."],
+[14,"Life Below Water","Protect oceans and marine resources.","🐟","#0a97d9","Reduce plastic pollution and protect aquatic life."],
+[15,"Life on Land","Protect forests, land and biodiversity.","🌳","#56c02b","Care for trees, habitats, and biodiversity."],
+[16,"Peace, Justice and Strong Institutions","Promote peaceful and inclusive societies.","🕊️","#00689d","Support fairness, safety, and responsible institutions."],
+[17,"Partnerships for the Goals","Strengthen global partnerships for sustainable development.","🤝","#19486a","Collaborate across communities and organizations."]
+];
+function sdgCard(g){
+ return `<article class="card sdg" style="--sdg:${g[4]}"><div class="number">GOAL ${g[0]}</div><div class="icon">${g[3]}</div><h3>${g[1]}</h3><p>${g[2]}</p><p><strong>Action idea:</strong> ${g[5]}</p></article>`;
+}
+function renderSdgs(){
+ const q=(document.getElementById('sdgSearch')?.value||'').toLowerCase();
+ const filtered=goals.filter(g=>g.join(' ').toLowerCase().includes(q));
+ const markup=filtered.map(sdgCard).join('')||'<p>No matching goal found. Try another keyword.</p>';
+ document.getElementById('allSdgs').innerHTML=markup;
+}
+document.getElementById('homeSdgs').innerHTML=goals.slice(0,8).map(sdgCard).join('');
+renderSdgs();
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function findSolution(){
+ const text=document.getElementById('problem').value.trim().toLowerCase();
+ const out=document.getElementById('finderResult');
+ if(!text){out.style.display='block';out.innerHTML='Please describe a problem first.';return;}
+ let matches=[];
+ const rules=[
+  [/food|hunger|meal|waste food/, [2,12], 'Connect safe surplus food with approved food-relief partners; plan food storage and waste reduction.'],
+  [/water|tap|leak|sanitation/, [6], 'Report the issue to a teacher or responsible authority and use water carefully.'],
+  [/plastic|garbage|trash|litter|waste/, [12,11,14], 'Sort waste, reduce single-use items, and organize a safe clean-up with adult guidance.'],
+  [/tree|forest|plant|shade|hot|heat|climate/, [13,15,11], 'Record the area, seek permission, and consider suitable shade, tree care, or climate-resilience measures.'],
+  [/school|learn|skill|education|course/, [4,8], 'Share suitable learning resources and explore supervised skill-training opportunities.'],
+  [/electric|energy|light|power/, [7,13], 'Switch off unused lights and devices; explore energy-saving options with responsible adults.'],
+  [/inequal|access|disabil|inclusion/, [10,4], 'Identify barriers respectfully and suggest accessible, inclusive services.']
+ ];
+ let actions=[];
+ rules.forEach(r=>{if(r[0].test(text)){r[1].forEach(n=>{if(!matches.includes(n))matches.push(n)});actions.push(r[2]);}});
+ if(!matches.length){matches=[11,12,17];actions=['Discuss the problem with a teacher or community leader, gather safe evidence, and choose a practical action.'];}
+ const cards=matches.map(n=>goals.find(g=>g[0]===n)).filter(Boolean).map(g=>`<span class="badge">SDG ${g[0]}: ${g[1]}</span>`).join(' ');
+ out.style.display='block';out.innerHTML=`<h3>Suggested related goals</h3>${cards}<h3>Possible next steps</h3><ul class="list">${actions.map(a=>`<li>${a}</li>`).join('')}</ul><p class="small">Suggestions are a starting point, not an official assessment.</p>`;
+}
+function skillMessage(name){document.getElementById('skillResult').innerHTML=`<strong>Saved demo idea:</strong> ${name}. This selection is only shown in this browser session; course enrolment is not connected.`;}
+function foodDemo(){
+ const type=document.getElementById('foodType').value.trim(),qty=document.getElementById('foodQty').value.trim(),area=document.getElementById('foodArea').value.trim();
+ const out=document.getElementById('foodResult');out.style.display='block';
+ if(!type||!qty||!area){out.innerHTML='Please fill in food type, quantity, and general area to create a demo listing.';return;}
+ out.innerHTML=`<strong>Demo listing created.</strong><br>Food: ${escapeHtml(type)}<br>Quantity: ${escapeHtml(qty)}<br>Area: ${escapeHtml(area)}<br><span class="small">Status: Awaiting approved partner review. No real organization was contacted.</span>`;
+}
+function joinDemo(name){document.getElementById('projectResult').innerHTML=`<strong>Demo action recorded:</strong> You selected “${escapeHtml(name)}”. This does not register you with a real project.`;}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const storageKey='oneearth_demo_reports';
+function getReports(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}}
+function saveReports(items){try{localStorage.setItem(storageKey,JSON.stringify(items))}catch(e){}}
+function renderReports(){
+ const items=getReports(),el=document.getElementById('reportsList');
+ if(!items.length){el.textContent='No demo reports yet.';return;}
+ el.innerHTML=items.map((r,i)=>`<div><span class="badge">Report ${i+1} · Submitted (demo)</span><h3>${escapeHtml(r.title)}</h3><p>${escapeHtml(r.desc)}</p><p class="small">${escapeHtml(r.sdg)} · ${escapeHtml(r.area||'Area not specified')}</p></div><hr>`).join('');
+}
+document.getElementById('reportForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const report={title:document.getElementById('reportTitle').value.trim(),desc:document.getElementById('reportDesc').value.trim(),sdg:document.getElementById('reportSdg').value,area:document.getElementById('reportArea').value.trim()};
+ const items=getReports();items.unshift(report);saveReports(items);renderReports();
+ const out=document.getElementById('reportResult');out.style.display='block';out.innerHTML='<strong>Demo report saved on this device.</strong><br>It has not been sent to a school, authority, or organization.';
+ e.target.reset();
+});
+function clearReports(){if(confirm('Clear all demo reports saved in this browser?')){saveReports([]);renderReports();document.getElementById('reportResult').style.display='none';}}
+renderReports();
+
+// ONEEARTH add-on features: local demo storage only
+const greenStorageKey='oneearth_green_challenge_v1';
+const greenActions=[
+  ['Carry a reusable water bottle','SDG 12'],
+  ['Switch off unused lights','SDG 7'],
+  ['Use both sides of paper','SDG 12'],
+  ['Avoid wasting food at a meal','SDG 2, 12'],
+  ['Sort waste correctly','SDG 11, 12'],
+  ['Care for a plant or tree','SDG 15'],
+  ['Share one sustainability tip','SDG 4, 13']
+];
+const pathData={
+ food:{title:'Reduce food waste',sdgs:'SDG 2 • SDG 12',learn:'Learn food-waste awareness and safe food handling with adult guidance.',action:'Create a school awareness poster or suggest a supervised food-waste audit.',check:'Ask a teacher to review the plan. Food donation must involve approved partners and safe handling.'},
+ water:{title:'Save water',sdgs:'SDG 6',learn:'Learn how to identify common water wastage and record observations safely.',action:'Make a water-saving checklist and report leaks to the school maintenance team.',check:'Do not try to repair taps or plumbing yourself; report it to an adult.'},
+ heat:{title:'Make spaces cooler',sdgs:'SDG 11 • SDG 13 • SDG 15',learn:'Learn basic shade, surface, and plant-care concepts.',action:'Map sunny and shaded areas and propose suitable shade or tree-care improvements.',check:'Get permission before measuring, planting, or changing school spaces.'},
+ waste:{title:'Reduce plastic and waste',sdgs:'SDG 11 • SDG 12 • SDG 14',learn:'Learn waste sorting, reuse, and responsible disposal.',action:'Prepare a waste-segregation guide or reuse campaign.',check:'Use gloves/adult supervision for any clean-up; never handle sharp or hazardous waste.'},
+ learning:{title:'Improve learning access',sdgs:'SDG 4 • SDG 10',learn:'Learn peer teaching, communication, or digital learning basics.',action:'Create a teacher-approved peer-learning or resource-sharing activity.',check:'Share only appropriate school resources and protect classmates’ personal information.'},
+ energy:{title:'Use energy wisely',sdgs:'SDG 7 • SDG 13',learn:'Learn about electricity use and energy-saving habits.',action:'Make a classroom energy checklist and suggest switching off unused devices.',check:'Do not touch electrical equipment or switches if unsafe; ask a teacher.'}
+};
+const skillData={
+ gardening:{skill:'Gardening and plant care',sdgs:'SDG 2 • SDG 13 • SDG 15',project:'Help plan a school garden or care schedule for existing plants.',steps:'Learn soil and plant needs, ask permission, and work with a teacher or gardening team.'},
+ digital:{skill:'Digital design and data',sdgs:'SDG 4 • SDG 9 • SDG 13',project:'Create a simple awareness poster, survey chart, or sustainability dashboard.',steps:'Use reliable information, protect personal data, and label sample data clearly.'},
+ repair:{skill:'Repair and reuse',sdgs:'SDG 12',project:'Organize a supervised reuse display or repair-awareness campaign.',steps:'Learn safe reuse practices; leave electrical or dangerous repairs to trained adults.'},
+ communication:{skill:'Communication and teamwork',sdgs:'SDG 4 • SDG 17',project:'Present a sustainability idea or help coordinate a school awareness activity.',steps:'Plan roles, use respectful language, and ask a teacher to approve the activity.'},
+ sewing:{skill:'Sewing and creative making',sdgs:'SDG 4 • SDG 8 • SDG 12',project:'Design a reusable cloth bag, repair a fabric item, or make a useful upcycled product.',steps:'Practice with suitable materials and adult supervision when using sharp tools or machines.'},
+ water:{skill:'Water conservation basics',sdgs:'SDG 6 • SDG 12',project:'Create a water-saving checklist or poster for your school.',steps:'Observe safely, record general findings, and report leaks to responsible adults.'}
+};
+function getGreenState(){try{return JSON.parse(localStorage.getItem(greenStorageKey)||'{"done":[]}')}catch(e){return {done:[]}}}
+function saveGreenState(state){try{localStorage.setItem(greenStorageKey,JSON.stringify(state))}catch(e){}}
+function renderGreenChallenge(){const state=getGreenState();const done=new Set(state.done||[]);const list=document.getElementById('challengeList');if(!list)return;list.innerHTML=greenActions.map((a,i)=>`<label style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:normal"><input type="checkbox" style="width:auto;margin-top:5px" ${done.has(i)?'checked':''} onchange="toggleGreenAction(${i},this.checked)"><span><strong>${escapeHtml(a[0])}</strong><br><span class="small">${a[1]} · +10 demo points when completed</span></span></label>`).join('');const count=done.size;document.getElementById('greenPoints').textContent=count*10;document.getElementById('challengeCount').textContent=count+' / '+greenActions.length;document.getElementById('challengeStreak').textContent=count;const badges=count>=7?3:count>=5?2:count>=3?1:0;document.getElementById('badgeCount').textContent=badges;const badgeNames=badges===3?'🌟 Planet Protector • Green Champion • Action Star':badges===2?'🌟 Planet Protector • Green Champion':badges===1?'🌟 Planet Protector':'Complete 3 actions to earn your first demo badge!';document.getElementById('challengeBadgeBox').innerHTML='<strong>Your demo badges:</strong> '+badgeNames;}
+function toggleGreenAction(index,checked){const state=getGreenState();let done=new Set(state.done||[]);checked?done.add(index):done.delete(index);state.done=[...done];saveGreenState(state);renderGreenChallenge();}
+function resetGreenChallenge(){if(confirm('Reset your saved demo challenge progress on this browser?')){saveGreenState({done:[]});renderGreenChallenge();}}
+function buildActionPath(){const key=document.getElementById('pathProblem')?.value||'food';const d=pathData[key];const out=document.getElementById('actionPathResult');if(out)out.innerHTML=`<h3>${d.title}</h3><p><span class="badge">${d.sdgs}</span></p><p><strong>Step 1 — Learn:</strong> ${d.learn}</p><p><strong>Step 2 — Take action:</strong> ${d.action}</p><p><strong>Step 3 — Check:</strong> ${d.check}</p>`;}
+function saveActionPath(){const key=document.getElementById('pathProblem').value;const d=pathData[key];try{localStorage.setItem('oneearth_saved_action_path',JSON.stringify({key,title:d.title,sdgs:d.sdgs,action:d.action}))}catch(e){}const out=document.getElementById('pathSaveResult');out.style.display='block';out.textContent='Demo action path saved in this browser: '+d.title+'. It has not been submitted to any organization.';}
+function matchSkill(){const key=document.getElementById('skillChoice')?.value||'gardening';const d=skillData[key];const out=document.getElementById('skillMatchResult');if(out)out.innerHTML=`<h3>${d.skill}</h3><p><span class="badge">${d.sdgs}</span></p><p><strong>Project idea:</strong> ${d.project}</p><p><strong>How to begin:</strong> ${d.steps}</p>`;}
+function saveSkillMatch(){const key=document.getElementById('skillChoice').value;const d=skillData[key];try{localStorage.setItem('oneearth_saved_skill',JSON.stringify({skill:d.skill,project:d.project,sdgs:d.sdgs}))}catch(e){}const out=document.getElementById('skillMatchSaved');out.style.display='block';out.textContent='Learning idea saved in this browser: '+d.skill+'. This is not course registration.';}
+renderGreenChallenge();buildActionPath();matchSkill();
+</script>
+</body>
+</html>
